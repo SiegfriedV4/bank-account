@@ -1,0 +1,60 @@
+<div class="dashboard">
+  <h1>My Bank Dashboard</h1>
+
+  @defer (when isLoaded()) {
+
+    @let activeCount = bankAccounts.filter(a => a.active).length;
+    <p class="account-summary">
+      Showing <strong>{{ activeCount }}</strong> of {{ bankAccounts.length }} accounts active
+    </p>
+
+    <div class="card-container">
+      @for (account of bankAccounts; track account.id) {
+        <div class="account-card"
+             [appAccountStatus]="account.active"
+             (click)="openAccount(account)">
+
+          @if (!account.active) {
+            <span class="inactive-badge">Inactive</span>
+          }
+
+          <h3>{{ account.title }}</h3>
+          <p class="holder">{{ account.accountHolder }}</p>
+
+          @switch (account.currency) {
+            @case ('ZAR') {
+              <span class="currency-badge zar">ZAR</span>
+            }
+            @case ('USD') {
+              <span class="currency-badge usd">USD</span>
+            }
+            @case ('EUR') {
+              <span class="currency-badge eur">EUR</span>
+            }
+            @default {
+              <span class="currency-badge">{{ account.currency }}</span>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (selectedAccount) {
+      @let formattedBalance = selectedAccount.balance | currencyFormat:selectedAccount.currency;
+      <p class="balance-preview">Selected balance: <strong>{{ formattedBalance }}</strong></p>
+      <app-account-details
+        accountTitle="Account Details"
+        [account]="selectedAccount"
+        (balanceChanged)="updateBalance($event)">
+      </app-account-details>
+    }
+
+  } @loading (minimum 500ms) {
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <p>Loading your accounts...</p>
+    </div>
+  } @placeholder {
+    <p class="placeholder">Preparing account data...</p>
+  }
+</div>

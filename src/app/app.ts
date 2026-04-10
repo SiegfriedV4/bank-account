@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { BankDashboardComponent } from './bank-dashboard/bank-dashboard';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  imports: [BankDashboardComponent],
+  template: '<app-bank-dashboard/>',
   styleUrl: './app.css'
 })
 export class App {
