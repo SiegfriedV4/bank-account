@@ -1,9 +1,39 @@
 <div class="dashboard">
-  <h1>My Bank Dashboard</h1>
+
+  <!-- useFactory: theme drives the header's colours -->
+  <header class="dashboard-header"
+          [style.background-color]="theme.headerBackground"
+          [style.border-left-color]="theme.primaryColor">
+
+    <div class="header-left">
+      <h1 [style.color]="theme.primaryColor">My Bank Dashboard</h1>
+      <span class="theme-label">{{ theme.name }} theme</span>
+    </div>
+
+    <!-- useValue: display the injected user object -->
+    <div class="user-info">
+      <div class="user-avatar" [style.background-color]="theme.primaryColor">
+        {{ currentUser.name[0] }}
+      </div>
+      <div class="user-details">
+        <strong>{{ currentUser.name }}</strong>
+        <span>{{ currentUser.email }}</span>
+        <span class="user-role">{{ currentUser.role }}</span>
+      </div>
+    </div>
+  </header>
 
   @defer (when isLoaded()) {
 
     @let activeCount = bankAccounts.filter(a => a.active).length;
+
+    <!-- useClass: call the injected net worth calculator -->
+    @let totalNetWorth = netWorth.calculate(bankAccounts) | currencyFormat:'ZAR';
+    <div class="net-worth-bar" [style.border-color]="theme.primaryColor">
+      <span>Total net worth (active ZAR accounts)</span>
+      <strong [style.color]="theme.primaryColor">{{ totalNetWorth }}</strong>
+    </div>
+
     <p class="account-summary">
       Showing <strong>{{ activeCount }}</strong> of {{ bankAccounts.length }} accounts active
     </p>
@@ -51,10 +81,11 @@
 
   } @loading (minimum 500ms) {
     <div class="loading-screen">
-      <div class="spinner"></div>
+      <div class="spinner" [style.border-top-color]="theme.primaryColor"></div>
       <p>Loading your accounts...</p>
     </div>
   } @placeholder {
     <p class="placeholder">Preparing account data...</p>
   }
+
 </div>
