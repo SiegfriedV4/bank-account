@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { BankDashboardComponent } from './bank-dashboard/bank-dashboard';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [BankDashboardComponent],
-  template: '<app-bank-dashboard/>',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  template: `
+    <nav>
+      <a routerLink="/"              routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/client-portal" routerLinkActive="active">Client Portal</a>
+      <a routerLink="/loan-office"   routerLinkActive="active">Loan Office</a>
+    </nav>
+
+    <router-outlet />
+  `,
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('bank-account');
-}
+export class App {}
